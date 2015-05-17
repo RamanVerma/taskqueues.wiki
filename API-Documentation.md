@@ -1,4 +1,4 @@
-+++API Documentation+++
+####API Documentation
 
 #####Taskqueue Creation
 
@@ -12,7 +12,7 @@
          * returns a pointer to the taskqueue structure that describes the task queue
          */
     
-    taskqueue_t *create_taskqueue(char *tq_name);
+            taskqueue_t *create_taskqueue(char *tq_name);
 
         /*
          * create_custom_taskqueue     
