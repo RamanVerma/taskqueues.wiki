@@ -83,17 +83,20 @@ Each task structure primarily contains the following elements.
 
 ####Section 3.3 - Workflow
 
-Create a taskqueue:
+#####Create a taskqueue:
     
 The application creates a taskqueue structure with the following API
+
     taskqueue_t *create_taskqueue(char *);
 
 This call creates a taskqueue with set number of threads which is equal to 
 the number of CPU cores in the machine. User can create a taskqueue with a 
 configurable number of sub_taskqueues, using the following API call
+
     taskqueue_t *create_custom_taskqueue(char *, int, int);
 
 Or, a single threaded taskqueue, using the following API call
+
     taskqueue_t *create_singlethread_taskqueue(char *);
 
 NOTE: This library can enhance the performance for multi threaded programs by 
@@ -106,9 +109,10 @@ Also, if the tasks are more IO Intensive, we can create taskqueues with a large
 number of threads and if the tasks are CPU Intensive, we can create the default
 taskqueues.
 
-Queue tasks to the taskqueue:
+#####Queue tasks to the taskqueue:
 
 The application then queues tasks to the taskqueue with the following API
+
     int queue_task(taskqueue_t *, void(*)(void *), void *);
 
 This call creates a task structure out of the user function(parameter 2) and 
@@ -120,10 +124,11 @@ among these sub_taskqueues.
 NOTE: Interesting work can be done around selection of the correct sub_taskqueue
 Think about Markov Chains !! They sure beat the crap out of me in grad school :)
 
-Barriers:
+#####Barriers:
 
 The application can wait on the completion of a set of tasks before 
 proceeding further, by the following API call
+
     int flush_taskqueue(taskqueue_t *);
 
 A flush structure is created from among the last tasks in all the 
@@ -136,9 +141,10 @@ the counter reaches zero. Remember, tasks can be added to the taskqueues by
 other threads while one thread has called flush and is waiting on it. Such
 tasks do not impact the waiting thread.
 
-Destroy the taskqueue:
+#####Destroy the taskqueue:
 
 The application can destroy the taskqueue with the following API call
+
     void destroy_taskqueue(taskqueue_t *);
 
 The design philosophy here is to allow any queued tasks to finish before
