@@ -1,18 +1,18 @@
-++++Design Document for Release 1.0++++
+###Design Document for Release 1.0
 
-The document contains followign sections.
+The document contains following sections.
 SECTION 1           - AIM OF THE DOCUMENT
 SECTION 2           - PROJECT STATEMENT
 SECTION 3           - IMPLEMENTATION DETAILS
 SECTION 3.1         -   DESIGN PHILOSOPHY
 SECTION 3.2         -   TECHNICAL OVERVIEW
 
-+++SECTION 1 - AIM OF THE DOCUMENT+++
+##SECTION 1 - AIM OF THE DOCUMENT
 
 Declare the project goals for release 1.0 and describe the implementation
 details.
 
-+++SECTION 2 - PROJECT STATEMENT+++
+##SECTION 2 - PROJECT STATEMENT
 
 A. Provide a simple API to the user space C programs for queueing multiple 
 tasks in queues, one each for a configurable number of threads.
@@ -32,9 +32,9 @@ C. Provide a single API call for each of the following jobs.
 
     4. destroy the whole taskqueue structure gracefully.
 
-+++SECTION 3 - IMPLEMENTATION DETAILS+++
+##SECTION 3 - IMPLEMENTATION DETAILS
 
-++SECTION 3.1 - DESIGN PHILOSOPHY++
+#SECTION 3.1 - DESIGN PHILOSOPHY
 
 Application programs should be able to make full use of the computing power
 at their disposal while executing tasks that can be parallelized. Specially the
@@ -52,7 +52,7 @@ problem. Hence, I want to take it out as a separate library that can be linked
 to by the application thereby making the code more manageable and faster to 
 write and test.
 
-++SECTION 3.2 - TECHNICAL OVERVIEW+++
+#SECTION 3.2 - TECHNICAL OVERVIEW
 
 Rather than creating/managing individual threads dealing with individual tasks,
 the programmer deals with something called a taskqueue. This is similar in
