@@ -1,11 +1,11 @@
-###Design Document for Release 1.0
+#Design Document for Release 1.0
 
 The document contains following sections.
-SECTION 1           - AIM OF THE DOCUMENT
-SECTION 2           - PROJECT STATEMENT
-SECTION 3           - IMPLEMENTATION DETAILS
-SECTION 3.1         -   DESIGN PHILOSOPHY
-SECTION 3.2         -   TECHNICAL OVERVIEW
+* SECTION 1           - AIM OF THE DOCUMENT
+* SECTION 2           - PROJECT STATEMENT
+* SECTION 3           - IMPLEMENTATION DETAILS
+* SECTION 3.1         -   DESIGN PHILOSOPHY
+* SECTION 3.2         -   TECHNICAL OVERVIEW
 
 ##SECTION 1 - AIM OF THE DOCUMENT
 
@@ -23,18 +23,14 @@ Thereby allowing programmer to focus on business logic while using a fairly
 advanced infrastructure to parallelize/synchronize work.
 
 C. Provide a single API call for each of the following jobs.
-
-    1. define taskqueues with a configurable number of threads.
-
-    2. queue tasks to a queue structure, one belonging to each thread.
-
-    3. synchronization call to wait for all the currently queued tasks to finish
-
-    4. destroy the whole taskqueue structure gracefully.
+* define taskqueues with a configurable number of threads.
+* queue tasks to a queue structure, one belonging to each thread.
+* synchronization call to wait for all the currently queued tasks to finish
+* destroy the whole taskqueue structure gracefully.
 
 ##SECTION 3 - IMPLEMENTATION DETAILS
 
-#SECTION 3.1 - DESIGN PHILOSOPHY
+###SECTION 3.1 - DESIGN PHILOSOPHY
 
 Application programs should be able to make full use of the computing power
 at their disposal while executing tasks that can be parallelized. Specially the
@@ -52,7 +48,7 @@ problem. Hence, I want to take it out as a separate library that can be linked
 to by the application thereby making the code more manageable and faster to 
 write and test.
 
-#SECTION 3.2 - TECHNICAL OVERVIEW
+###SECTION 3.2 - TECHNICAL OVERVIEW
 
 Rather than creating/managing individual threads dealing with individual tasks,
 the programmer deals with something called a taskqueue. This is similar in
