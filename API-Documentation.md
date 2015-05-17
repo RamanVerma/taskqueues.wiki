@@ -1,16 +1,16 @@
 ##API Documentation
 
-####Taskqueue Creation
+#####Taskqueue Creation
 
-/*
- * create_taskqueue     creates a taskqueue with the name tq_name. It creates
- *      'n' worker threads, one for each of the CPUs in the system. Threads are
- *      named after the taskqueue name passed as a parameter. default sub 
- *      taskqueue selection algorithm is used.
- * @tq_name             name for the taskqueue to be created
- *
- * returns a pointer to the taskqueue structure that describes the task queue
- */
+    /*
+     * create_taskqueue     creates a taskqueue with the name tq_name. It creates
+     *      'n' worker threads, one for each of the CPUs in the system. Threads are
+     *      named after the taskqueue name passed as a parameter. default sub 
+     *      taskqueue selection algorithm is used.
+     * @tq_name             name for the taskqueue to be created
+     *
+     * returns a pointer to the taskqueue structure that describes the task queue
+     */
     
     taskqueue_t *create_taskqueue(char *tq_name);
 
@@ -42,7 +42,7 @@
     
     taskqueue_t *create_singlethread_taskqueue(char *tq_name);
 
-####Queue a Task to the taskqueue
+#####Queue a Task to the taskqueue
 
 /*
  * queue_task           queues a task in a task queue.
@@ -67,7 +67,7 @@
 
     int queue_task(taskqueue_t *tq_desc, void(* fn)(void *), void *data);
 
-####Barrier
+#####Barrier
 
 /*
  * flush_taskqueue      blocks until all the tasks in a task queue descriptor
@@ -80,7 +80,7 @@
 
     int flush_taskqueue(taskqueue_t *tq_desc);
 
-####Destroy a taskqueue gracefully
+#####Destroy a taskqueue gracefully
 
 /*
  * destroy_taskqueue    destroys a taskqueue. the user application MUST NOT 
