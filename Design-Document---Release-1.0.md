@@ -78,17 +78,19 @@ Each task structure primarily contains the following elements.
 * pointer to the structure that contains data to be operated upon
 * an ID that is unique among all the tasks in the queue
 
-++Section 3.3 - Workflow++
+####Section 3.3 - Workflow
 
 Create a taskqueue:
     The application creates a taskqueue structure with the following API
-taskqueue_t *create_taskqueue(char *);
+    taskqueue_t *create_taskqueue(char *);
+
     This call creates a taskqueue with set number of threads which is equal to 
 the number of CPU cores in the machine. User can create a taskqueue with a 
 configurable number of sub_taskqueues, using the following API call
-taskqueue_t *create_custom_taskqueue(char *, int, int);
+    taskqueue_t *create_custom_taskqueue(char *, int, int);
+
     Or, a single threaded taskqueue, using the following API call
-taskqueue_t *create_singlethread_taskqueue(char *);
+    taskqueue_t *create_singlethread_taskqueue(char *);
 
 NOTE: This library can enhance the performance for multi threaded programs by 
 avoiding multiple context switches. If we randomly create a thread for each
@@ -102,7 +104,8 @@ taskqueues.
 
 Queue tasks to the taskqueue:
     The application then queues tasks to the taskqueue with the following API
-int queue_task(taskqueue_t *, void(*)(void *), void *);
+    int queue_task(taskqueue_t *, void(*)(void *), void *);
+
     This call creates a task structure out of the user function(parameter 2) and 
 the user data(parameter 3), and queues it to one of the sub_taskqueues. The
 sub_taskqueue can be selected in various interesting ways. For release 1.0, I 
@@ -115,7 +118,8 @@ Think about Markov Chains !! They sure beat the crap out of me in grad school :)
 Barriers:
     The application can wait on the completion of a set of tasks before 
 proceeding further, by the following API call
-int flush_taskqueue(taskqueue_t *);
+    int flush_taskqueue(taskqueue_t *);
+
     A flush structure is created from among the last tasks in all the 
 sub_taskqueues at the time of making this call. This structure is added to a 
 list maintained by the taskqueue structure. After executing any of the tasks,
@@ -128,7 +132,8 @@ tasks do not impact the waiting thread.
 
 Destroy the taskqueue:
     The application can destroy the taskqueue with the following API call
-void destroy_taskqueue(taskqueue_t *);
+    void destroy_taskqueue(taskqueue_t *);
+
     The design philosophy here is to allow any queued tasks to finish before
 the library releases memory held by the taskqueue and its associated structures.
 A terminal task is added to each of the sub_taskqueues and their ID field is set
@@ -146,7 +151,7 @@ before we free the taskqueue strucuture, by using a condition variable where
 the destroy call sleeps untill the last of the flush structures has been 
 removed from the flush list.
 
-++Section 3.4 - Structures In Detail++
+####Section 3.4 - Structures In Detail
 
 This section is more or less a copy/paste from the taskqueue.h file. It makes 
 sense to me to copy the structure details here while you are reading the design,
