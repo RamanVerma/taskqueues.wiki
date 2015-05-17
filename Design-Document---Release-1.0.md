@@ -6,6 +6,9 @@ The document contains following sections.
 * Section 3           - Implementation Details
 * Section 3.1         -   Design Philosophy
 * Section 3.2         -   Technical Overview
+* Section 3.3         -   Workflow
+* Section 3.4         -   Structures In Detail
+* Section 3.5         -   API Overview
 
 ###Section 1 - Aim Of The Document
 
@@ -81,15 +84,16 @@ Each task structure primarily contains the following elements.
 ####Section 3.3 - Workflow
 
 Create a taskqueue:
-    The application creates a taskqueue structure with the following API
+    
+The application creates a taskqueue structure with the following API
     taskqueue_t *create_taskqueue(char *);
 
-    This call creates a taskqueue with set number of threads which is equal to 
+This call creates a taskqueue with set number of threads which is equal to 
 the number of CPU cores in the machine. User can create a taskqueue with a 
 configurable number of sub_taskqueues, using the following API call
     taskqueue_t *create_custom_taskqueue(char *, int, int);
 
-    Or, a single threaded taskqueue, using the following API call
+Or, a single threaded taskqueue, using the following API call
     taskqueue_t *create_singlethread_taskqueue(char *);
 
 NOTE: This library can enhance the performance for multi threaded programs by 
@@ -103,10 +107,11 @@ number of threads and if the tasks are CPU Intensive, we can create the default
 taskqueues.
 
 Queue tasks to the taskqueue:
-    The application then queues tasks to the taskqueue with the following API
+
+The application then queues tasks to the taskqueue with the following API
     int queue_task(taskqueue_t *, void(*)(void *), void *);
 
-    This call creates a task structure out of the user function(parameter 2) and 
+This call creates a task structure out of the user function(parameter 2) and 
 the user data(parameter 3), and queues it to one of the sub_taskqueues. The
 sub_taskqueue can be selected in various interesting ways. For release 1.0, I 
 have implemented a round robin scheme that distributes the tasks equally 
@@ -116,11 +121,12 @@ NOTE: Interesting work can be done around selection of the correct sub_taskqueue
 Think about Markov Chains !! They sure beat the crap out of me in grad school :)
 
 Barriers:
-    The application can wait on the completion of a set of tasks before 
+
+The application can wait on the completion of a set of tasks before 
 proceeding further, by the following API call
     int flush_taskqueue(taskqueue_t *);
 
-    A flush structure is created from among the last tasks in all the 
+A flush structure is created from among the last tasks in all the 
 sub_taskqueues at the time of making this call. This structure is added to a 
 list maintained by the taskqueue structure. After executing any of the tasks,
 the corresponding thread belonging to the subtaskqueue checks if any flush
@@ -131,10 +137,11 @@ other threads while one thread has called flush and is waiting on it. Such
 tasks do not impact the waiting thread.
 
 Destroy the taskqueue:
-    The application can destroy the taskqueue with the following API call
+
+The application can destroy the taskqueue with the following API call
     void destroy_taskqueue(taskqueue_t *);
 
-    The design philosophy here is to allow any queued tasks to finish before
+The design philosophy here is to allow any queued tasks to finish before
 the library releases memory held by the taskqueue and its associated structures.
 A terminal task is added to each of the sub_taskqueues and their ID field is set
 to -1. This allows any sleeping threads to wake and execute this terminal task.
@@ -142,10 +149,12 @@ As the thread goes over its loop to find another task, OR to sleep, it checks
 a condition if the ID field is set to -1. If so, if breaks out of the loop and
 exits. This way we make sure that any thread waiting on a flush is woken up, or
 atleast the tasks it was waiting upon are finished.
-    When we set the sub_taskqueue ID to -1, it stops any more tasks to be queued
+
+When we set the sub_taskqueue ID to -1, it stops any more tasks to be queued
 to the sub_taskqueue. There is a mutex lock that makes queuing a task and 
 marking a sub_taskqueue for destruction as mutually exclusive operations.
-    Any thread waiting on flush does some cleanup when it wakes up and uses 
+
+Any thread waiting on flush does some cleanup when it wakes up and uses 
 certain locks on the flushlist to do so. We ascertain that this cleanup happens
 before we free the taskqueue strucuture, by using a condition variable where
 the destroy call sleeps untill the last of the flush structures has been 
