@@ -7,12 +7,12 @@ The document contains following sections.
 * SECTION 3.1         -   DESIGN PHILOSOPHY
 * SECTION 3.2         -   TECHNICAL OVERVIEW
 
-##SECTION 1 - AIM OF THE DOCUMENT
+###SECTION 1 - AIM OF THE DOCUMENT
 
 Declare the project goals for release 1.0 and describe the implementation
 details.
 
-##SECTION 2 - PROJECT STATEMENT
+###SECTION 2 - PROJECT STATEMENT
 
 A. Provide a simple API to the user space C programs for queueing multiple 
 tasks in queues, one each for a configurable number of threads.
@@ -28,9 +28,9 @@ C. Provide a single API call for each of the following jobs.
 * synchronization call to wait for all the currently queued tasks to finish
 * destroy the whole taskqueue structure gracefully.
 
-##SECTION 3 - IMPLEMENTATION DETAILS
+###SECTION 3 - IMPLEMENTATION DETAILS
 
-###SECTION 3.1 - DESIGN PHILOSOPHY
+####SECTION 3.1 - DESIGN PHILOSOPHY
 
 Application programs should be able to make full use of the computing power
 at their disposal while executing tasks that can be parallelized. Specially the
@@ -48,7 +48,7 @@ problem. Hence, I want to take it out as a separate library that can be linked
 to by the application thereby making the code more manageable and faster to 
 write and test.
 
-###SECTION 3.2 - TECHNICAL OVERVIEW
+####SECTION 3.2 - TECHNICAL OVERVIEW
 
 Rather than creating/managing individual threads dealing with individual tasks,
 the programmer deals with something called a taskqueue. This is similar in
@@ -60,20 +60,20 @@ and used by a calling thread to sleep while all the currently queued tasks
 finish executing.
 
 Each sub_taskqueue primarily contains the following elements.
-...queue structure where user defined tasks(functions) can be queued
-...PThread based thread to operate on these tasks
-...PThread based condition variable for the thread to sleep and be woken when 
+* queue structure where user defined tasks(functions) can be queued
+* PThread based thread to operate on these tasks
+* PThread based condition variable for the thread to sleep and be woken when 
 there is a task in the queue
 
 Each flush structure primarily contains the following elements.
-...PThread based condition variable where the calling thread sleeps while 
+* PThread based condition variable where the calling thread sleeps while 
 waiting for all the queued tasks to finish execution.
-...a queue containing IDs of the last task at each sub_taskqueue at the time 
+* a queue containing IDs of the last task at each sub_taskqueue at the time 
 when flush API call was made. All these tasks have to finish before the
 calling thread is woken up.
-...a counter for the number of tasks on which calling thread will wait.
+* a counter for the number of tasks on which calling thread will wait.
 
 Each task structure primarily contains the following elements.
-...pointer to the function that defines the task
-...pointer to the structure that contains data to be operated upon
-...an ID that is unique among all the tasks in the queue
+* pointer to the function that defines the task
+* pointer to the structure that contains data to be operated upon
+* an ID that is unique among all the tasks in the queue
