@@ -4,4 +4,6 @@ Welcome to the taskqueues wiki!
 
 [API Documentation](https://github.com/RamanVerma/taskqueues/wiki/API-Documentation)
 
+[Download and Compile Instructions](https://github.com/RamanVerma/taskqueues/wiki/Download-and-Compile-Instructions)
+
 [Future Works](https://github.com/RamanVerma/taskqueues/wiki/Future-Works)
