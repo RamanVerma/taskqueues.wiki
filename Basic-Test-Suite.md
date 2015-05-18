@@ -5,3 +5,9 @@ You may use this test suite to quickly test out the basic functionality after an
 * Create and destroy a taskqueue
 * Solve a matrix multiplication problem by distributing the tasks among various sub_taskqueues
 * Interrupt the matrix multiplication problem in the middle with the help of flush and display results before proceeding to complete the rest of the multiplication.
+
+<TODO>
+
+Add a Makefile for testsuite. Right now I am compiling it manually with the following command
+
+    gcc -g testsuite.c -lpthread
