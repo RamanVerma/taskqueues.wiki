@@ -8,6 +8,6 @@ You may use this test suite to quickly test out the basic functionality after an
 
 #####TODO
 
-Add a Makefile for testsuite. Right now I am compiling it manually with the following command
+Add a Makefile for testsuite. Right now I am compiling it manually with the following command from the directory: taskqueues/testsuite/
 
     gcc -g testsuite.c -lpthread
