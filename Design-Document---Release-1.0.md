@@ -17,8 +17,11 @@ details.
 
 ###Section 2 - Project Statement
 
-A. Provide a simple API to the user space C programs for queueing multiple 
-tasks in queues, one each for a configurable number of threads.
+A. Provide a robust infrastructure to user space C programs for executing
+multiple tasks in parallel. The infrastructure must be similar to linux 
+kernel workqueues, providing sub-structures where tasks can be queued for a 
+thread to process(there being one thread per sub-structure). The program 
+must be able to access the same with a simple API.
 
 B. Take away the complexity of defining/maintaining structures required to 
 queue tasks and to synchronize among the threads operating on these queues.
